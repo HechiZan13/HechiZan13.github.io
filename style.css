@@ -286,3 +286,9 @@ main, .foot { position: relative; z-index: 1; }
   .legal { padding-top: 110px; }
   .foot .wrap { flex-direction: column; gap: 12px; }
 }
+
+/* Works カード下部のリンク表記 / Contact の開発者リンク */
+.card .dl { display: block; margin-top: 10px; font-size: 12px; letter-spacing: .08em; color: #AFC4FF; }
+.dev-link { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 32px; font-size: 13px; letter-spacing: .06em; color: var(--muted); }
+.dev-link a { border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: color .3s; }
+.dev-link a:hover { color: var(--ink); }
