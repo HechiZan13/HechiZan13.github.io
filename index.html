@@ -3,39 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hechizan(ノ山)</title>
-<meta name="description" content="Hechizan(ノ山)は、スマートフォン向けアプリを企画・開発・提供する個人事業です。">
-<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#11121B">
+<title>SolutionLabo HECHIZAN</title>
+<meta name="description" content="SolutionLabo HECHIZAN — 発想を、体験へ。自作のアプリ・作品の紹介サイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header>
-  <a class="brand" href="/">Hechizan(ノ山)</a>
-  <nav><a href="/">トップ</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
-</header>
-<main>
-<h1>Hechizan(ノ山)</h1>
-<p class="sub">暮らしの小さな「面倒」を軽くするアプリをつくっています。</p>
+<canvas id="art" data-base="1" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
 
-<h2>事業の概要</h2>
-<p>Hechizan(ノ山)は、スマートフォン向けアプリの企画・開発・提供を行う個人事業です。</p>
-<ul>
-  <li>屋号: Hechizan(ノ山)</li>
-  <li>事業内容: スマートフォンアプリの企画・開発・提供</li>
-  <li>所在地: 〒600-8223 京都府京都市下京区七条通油小路東入大黒町227番地 第２キョートビル402</li>
-  <li>連絡先: info@hechizan.com(<a href="/contact/">お問い合わせ</a>)</li>
-</ul>
-
-<h2>アプリ</h2>
-<div class="card">
-  <h3>Snap Todo: Photo Checklist(iOS)</h3>
-  <p>手書きメモやホワイトボードの写真を、そのままチェックリストにするアプリです。写真の処理と保存は端末内で行います。</p>
-  <p><a href="https://apps.apple.com/app/id6827144760">App Store で見る</a></p>
+<!-- オープニング: 墨の円(円相)が描かれ、ワードマークが現れてから上へ開く -->
+<div id="intro" aria-hidden="true">
+          <svg class="intro-logo" viewBox="0 0 1536 1536">
+            <defs>
+              <mask id="introMarkMask">
+                <path class="mk is1" d="M262 893 L265 896 L268 900 L273 905 L278 910 L283 916 L288 921 L294 927 L300 932 L305 936 L310 940 L315 943 L320 946 L324 948 L329 950 L334 952 L338 953 L343 954 L349 955 L354 955 L360 955 L366 954 L373 953 L380 952 L387 950 L394 948 L401 945 L408 942 L416 939 L423 935 L430 930 L437 925 L444 919 L451 913 L458 906 L465 898 L472 891 L479 883 L486 875 L493 868 L500 860 L507 852 L514 845 L522 837 L529 828 L537 820 L544 812 L551 804 L558 796 L564 788 L570 780 L576 772 L581 764 L586 756 L591 748 L595 741 L600 733 L604 726 L608 718 L611 711 L615 705 L618 698 L622 691 L625 684 L628 677 L631 670 L633 664 L635 659 L637 656 L639 654 L640 655 L641 658 L641 664 L641 671 L640 680 L639 690 L638 701 L638 711 L637 722 L636 732 L636 740 L636 748 L636 755 L636 763 L636 771 L636 778 L637 785 L637 792 L638 798 L639 804 L640 810 L641 815 L643 821 L644 826 L646 830 L648 834 L650 838 L652 842 L655 844 L657 847 L660 848 L663 849 L666 848 L670 847 L673 846 L677 844 L681 841 L684 839 L688 836 L692 833 L695 830 L698 827 L701 823 L705 819 L708 815 L711 811 L714 807 L717 802 L719 798 L722 794 L725 790 L728 786 L731 782 L734 778 L737 774 L739 770 L742 766 L744 763 L747 760 L749 757 L750 755" style="stroke-dasharray: 890px 1190px; stroke-dashoffset: 1040px"></path>
+                <path class="mk is2" d="M888 130 L887 137 L885 146 L884 157 L882 169 L879 182 L877 196 L875 209 L873 223 L870 237 L868 250 L866 263 L864 276 L862 289 L859 302 L857 315 L855 328 L853 341 L850 354 L848 367 L845 380 L842 392 L839 405 L837 417 L834 429 L830 441 L827 452 L824 464 L821 476 L818 488 L815 500 L812 512 L809 524 L806 536 L803 548 L800 561 L796 573 L793 585 L791 597 L788 608 L785 620 L782 631 L780 643 L777 654 L775 665 L772 676 L770 686 L768 697 L766 708 L764 719 L762 730 L760 741 L759 752 L757 763 L756 774 L755 785 L754 796 L753 807 L752 818 L751 829 L750 840 L749 852 L748 865 L747 878 L746 892 L745 906 L744 918 L744 930 L744 941 L745 949 L746 955 L748 959 L751 960 L754 960 L758 958 L762 956 L767 952 L771 948 L776 943 L780 939 L785 935 L790 931 L795 926 L800 921 L805 916 L810 910 L816 904 L821 898 L826 892 L831 886 L835 880 L839 874 L843 867 L847 861 L850 854 L854 847 L857 841 L860 834 L863 827 L866 821 L868 815 L870 809 L872 802 L874 795 L875 788 L877 782 L878 776 L879 770 L880 766 L881 763 L882 762 L883 762 L883 765 L884 768 L884 773 L885 778 L885 784 L885 789 L886 795 L886 800 L887 805 L888 809 L888 813 L889 817 L890 822 L891 826 L891 830 L893 833 L894 837 L895 840 L897 843 L899 846 L901 848 L904 850 L906 853 L909 854 L912 856 L915 857 L918 859 L922 859 L925 860 L928 860 L932 860 L936 860 L940 859 L944 858 L948 857 L952 856 L956 854 L961 853 L965 852 L970 851 L974 849 L980 848 L985 846 L990 844 L995 843 L1000 841 L1004 840 L1007 839 L1010 838" style="stroke-dasharray: 1308px 1608px; stroke-dashoffset: 1458px"></path>
+                <path class="mk is3" d="M1045 790 L1047 790 L1051 791 L1055 791 L1059 791 L1064 791 L1069 792 L1074 793 L1078 795 L1082 797 L1085 800 L1088 804 L1090 810 L1092 816 L1094 823 L1095 831 L1096 838 L1097 845 L1098 851 L1099 856 L1100 860" style="stroke-dasharray: 115px 415px; stroke-dashoffset: 265px"></path>
+              </mask>
+              <mask id="introCircleMask">
+                <path class="mk is4" d="M1025.9 486.5 A381.4 381.4 0 1 1 505.7 1044.3 A381.4 381.4 0 1 1 1025.9 486.5" style="stroke-dasharray: 2407px 2707px; stroke-dashoffset: 2557px"></path>
+              </mask>
+            </defs>
+            <image href="assets/brush.jpg" x="0" y="0" width="1536" height="1536" mask="url(#introMarkMask)"></image>
+            <image href="assets/circle.jpg" x="0" y="0" width="1536" height="1536" mask="url(#introCircleMask)" style="mix-blend-mode: multiply"></image>
+            <image class="il-final" href="assets/logo.jpg" x="0" y="0" width="1536" height="1536"></image>
+          </svg>
 </div>
-<p class="sub">ほかのアプリは、公開しだい、ここに掲載します。</p>
 
-<h2>プライバシー</h2>
-<p>アプリの情報の取り扱いは、<a href="/privacy/">プライバシーポリシー</a>をご覧ください。</p>
+<header class="nav">
+  <a class="brand" href="#top">
+    <span class="mark nav-mark">
+      <img src="assets/logo.jpg" alt="">
+    </span>
+    <span>HECHIZAN</span>
+  </a>
+  <nav aria-label="メインメニュー">
+    <a href="#works">Works</a>
+    <a href="#about">About</a>
+    <a class="pill" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <!-- ロゴ = 円 + 筆の署名マーク。円だけがゆっくり回り、署名マークは静止 -->
+    <div class="mark hero-mark" role="img" aria-label="HECHIZAN ロゴ">
+      <img src="assets/logo.jpg" alt="">
+    </div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow rv">SolutionLabo — Independent Studio</p>
+      <h1 class="rv d1">発想を、<br>体験へ。</h1>
+      <p class="lead rv d2">アプリ、AR、映像。<br class="sp">思いついたものを、手で触れる形にして届けます。</p>
+    </div>
+    <a class="scroll" href="#works" aria-label="Worksへスクロール"><span>Scroll</span><i></i></a>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works" class="section">
+    <div class="wrap">
+      <div class="head rv">
+        <h2>Works</h2>
+        <p>つくったもの</p>
+      </div>
+
+      <div class="grid">
+        <!-- 1作品 = 1つの a.card。コピーして増やす -->
+        <a class="card rv" href="snap-todo/">
+          <div class="thumb thumb-app">
+            <img class="app-ico" src="snap-todo/icon.webp" width="256" height="256" alt="Snap Todo アプリアイコン">
+            <img class="app-ui" src="snap-todo/shot-01.webp" width="600" height="1303" loading="lazy" alt="Snap Todo の画面: 手書きメモがチェックリストになり、すべて完了した状態">
+          </div>
+          <div class="meta"><span class="no">01</span><h3>Snap Todo: Photo Checklist</h3><span class="tag">App</span></div>
+          <p>手書きメモやホワイトボードを撮るだけで、そのままチェックリストになるiPhoneアプリ。</p>
+        </a>
+        <a class="card rv d1" href="#">
+          <div class="thumb"><span>Image</span></div>
+          <div class="meta"><span class="no">02</span><h3>作品タイトル（仮）</h3><span class="tag">AR</span></div>
+          <p>作品の説明を1〜2文で。何を解決し、どんな体験をつくるのか。</p>
+        </a>
+        <a class="card rv" href="#">
+          <div class="thumb"><span>Image</span></div>
+          <div class="meta"><span class="no">03</span><h3>作品タイトル（仮）</h3><span class="tag">Movie</span></div>
+          <p>作品の説明を1〜2文で。何を解決し、どんな体験をつくるのか。</p>
+        </a>
+        <a class="card rv d1" href="#">
+          <div class="thumb"><span>Image</span></div>
+          <div class="meta"><span class="no">04</span><h3>作品タイトル（仮）</h3><span class="tag">Lab</span></div>
+          <p>作品の説明を1〜2文で。何を解決し、どんな体験をつくるのか。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流れるコピー -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Draw the future, beyond imagination.</span><span>Draw the future, beyond imagination.</span>
+      <span>Draw the future, beyond imagination.</span><span>Draw the future, beyond imagination.</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="wrap about">
+      <div class="head rv">
+        <h2>About</h2>
+        <p>このラボについて</p>
+      </div>
+      <div class="about-body rv d1">
+        <p class="big">ひとつの筆で描くように、企画から実装、届け方までを。</p>
+        <p>ここに自己紹介や制作へのスタンスを書きます。（仮）個人で、小さく速く、手触りのあるものをつくっています。</p>
+        <dl>
+          <div><dt>Focus</dt><dd>iOS App / AR / Video</dd></div>
+          <div><dt>Based in</dt><dd>Japan</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="eyebrow rv">Contact</p>
+      <h2 class="rv d1">ご相談・ご連絡は<br>メールで。</h2>
+      <!-- 公開前に実際のアドレスへ差し替える -->
+      <a class="mail rv d2" href="mailto:info@hechizan.com">info@hechizan.com</a>
+    </div>
+  </section>
+
 </main>
-<footer>© 2026 Hechizan(ノ山)</footer>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 SolutionLabo HECHIZAN</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="art.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
