@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11121B">
+<title>GoMe | ARで自分のまわりを別世界に — HECHIZAN</title>
+<meta name="description" content="iPhoneのカメラで、自分のまわりを写真やイラストの空間に変えて撮影できるARアプリ。">
+<link rel="canonical" href="https://hechizan.com/gome/">
+<link rel="icon" href="../gome/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="ready">
+<canvas id="art" data-base="0.55" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="../index.html">
+    <span class="mark nav-mark"><img src="../assets/logo.jpg" alt=""></span>
+    <span>HECHIZAN</span>
+  </a>
+  <nav aria-label="メインメニュー">
+    <a href="../index.html#works">Works</a>
+    <a href="../index.html#about">About</a>
+    <a class="pill" href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="app-hero">
+    <div class="wrap app-hero-inner">
+      <img class="app-icon rv" src="icon.png" width="256" height="256" alt="GoMe のアプリアイコン">
+      <p class="eyebrow rv d1">GoMe</p>
+      <h1 class="rv d1">まわりの景色を、<br>別の世界に</h1>
+      <p class="lead rv d2">iPhone のカメラに映る自分のまわりを、写真やイラスト、異世界の空間に切り替えて撮影できる AR アプリです。アカウント登録は必要ありません。</p>
+      <div class="app-cta rv d2"><p class="note">iPhone 専用 ・ 無料 ・ App Store で公開準備中</p></div>
+    </div>
+  </section>
+  <!-- TODO: 公開前に実機の画面写真(3枚)を追加し、公開後に App Store のリンクを入れる -->
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="head rv"><h2>Features</h2><p>主な機能</p></div>
+      <ul class="feats">
+        <li class="rv"><h3>写真・イラストの空間</h3><p>用意した実写やAIイラストの360°の空間に入り込み、人物の後ろの景色を切り替えます。</p></li>
+        <li class="rv d1"><h3>自分の写真で</h3><p>アルバムの写真を、空間に浮かぶパネルや、まわりを包む球体に貼れます。</p></li>
+        <li class="rv"><h3>ポーズで演出</h3><p>手でハートを作ると背景が切り替わるなど、ポーズに合わせてエフェクトが出ます。</p></li>
+        <li class="rv d1"><h3>背景だけのフィルター</h3><p>自分はそのままで、背景だけを水彩画や漫画ふうに変えます。</p></li>
+        <li class="rv"><h3>音声つきの録画と写真</h3><p>作った空間を、そのまま動画(音声つき)や写真で保存できます。</p></li>
+        <li class="rv d1"><h3>6言語で利用可能</h3><p>英語・日本語・韓国語・中国語(簡体字/繁体字)・スペイン語。</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <p class="eyebrow rv">Support</p>
+      <h2 class="rv d1">お困りのときは</h2>
+      <div class="rv d2">
+        <p class="links">
+          <a href="support/">サポート・お問い合わせ</a>
+          <a href="privacy/">プライバシーポリシー</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 SolutionLabo HECHIZAN</span>
+    <a href="../index.html">← Back to HECHIZAN</a>
+  </div>
+</footer>
+
+<script src="../art.js"></script>
+<script src="../main.js"></script>
+</body>
+</html>
