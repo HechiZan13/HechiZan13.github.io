@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11121B">
+<title>前方車両発進アラート | 停車中の前の車の発進をお知らせ — HECHIZAN</title>
+<meta name="description" content="停車中に前の車が動き出したことを、アラームでお知らせするiPhoneアプリ。カメラ映像は端末内で処理。広告なし・アカウント不要。">
+<link rel="canonical" href="https://hechizan.com/driver-alert/">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="ready">
+<canvas id="art" data-base="0.55" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="../index.html">
+    <span class="mark nav-mark"><img src="../assets/logo.jpg" alt=""></span>
+    <span>HECHIZAN</span>
+  </a>
+  <nav aria-label="メインメニュー">
+    <a href="../index.html#works">Works</a>
+    <a href="../index.html#about">About</a>
+    <a class="pill" href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="app-hero">
+    <div class="wrap app-hero-inner">
+      <img class="app-icon rv" src="icon.png" width="256" height="256" alt="前方車両発進アラートのアプリアイコン">
+      <p class="eyebrow rv d1">Lead Vehicle Start Alert</p>
+      <h1 class="rv d1">前の車が動いたら、<br>すぐにお知らせ</h1>
+      <p class="lead rv d2">信号待ちや渋滞で、停車中に前の車が動き出したことを、アラームでお知らせするiPhoneアプリです。カメラ映像は端末の中だけで処理します。広告はなく、アカウント登録も必要ありません。</p>
+      <div class="app-cta rv d2"><p class="note">iPhone 専用 ・ App Store で公開準備中</p></div>
+    </div>
+  </section>
+  <!-- TODO: 公開前に画面写真を追加し、公開後に App Store のリンクを入れる -->
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="head rv"><h2>How it works</h2><p>使い方は3ステップ</p></div>
+      <ol class="steps">
+        <li class="rv"><span class="no">01</span><p>スマートフォンをホルダーなどに固定し、前の車の後ろ姿がカメラに写る位置で「検知を開始」を押します。</p></li>
+        <li class="rv"><span class="no">02</span><p>前方の車を自動で見つけて枠で囲み、「監視中」になります。</p></li>
+        <li class="rv"><span class="no">03</span><p>前の車が動いて離れると、距離に応じて弱・中・強の3段階でアラームが鳴ります。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="head rv"><h2>Features</h2><p>主な機能</p></div>
+      <ul class="feats">
+        <li class="rv"><h3>通常検知(車間2m以上)</h3><p>カメラ映像から前方の車両を認識し、離れた距離を概算して判定します。乗用車、トラック、バスなどに対応します。</p></li>
+        <li class="rv d1"><h3>近接検知(車間1m程度)</h3><p>前のトラックに近く、車両全体が写らないときに使います。超広角カメラで車両を探し、見つからないときは、荷台の模様を追う方法に自動で切り替えます。</p></li>
+        <li class="rv"><h3>3段階のアラーム</h3><p>通常検知は約0.3m・0.5m・1m、近接検知は約0.3m・0.5m・0.7m離れたときに鳴ります。強は「アラームを止める」を押すまで鳴り続けます。</p></li>
+        <li class="rv d1"><h3>走行中は判定しない</h3><p>自車が動いている間(時速約2.5km以上)は、判定を止めます。操作は大きなボタンだけです。</p></li>
+        <li class="rv"><h3>横向きにも対応</h3><p>ダッシュボードの設置に合わせて、縦向き・横向きのどちらでも使えます。</p></li>
+        <li class="rv d1"><h3>4言語で利用可能</h3><p>日本語・英語・韓国語・中国語(簡体字)。</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap two">
+      <div class="rv">
+        <div class="head"><h2>Privacy</h2><p>プライバシーに配慮</p></div>
+        <p>カメラ映像は端末の中だけで処理し、保存も外部への送信もしません。位置情報は、自車が停車中かどうかの判定にだけ使います。広告も、アカウント登録もありません。</p>
+        <p class="muted">詳しくは<a href="privacy/">プライバシーポリシー</a>をご覧ください。</p>
+      </div>
+      <div class="rv d1">
+        <div class="head"><h2>Notice</h2><p>ご利用にあたって</p></div>
+        <ul class="uses">
+          <li>運転を補助する機能です。前方の安全確認は、必ず運転者が行ってください</li>
+          <li>すべての状況での検知は保証できません(夜間、雨、逆光、汚れたガラス越しなどでは精度が下がります)</li>
+          <li>距離は画面上の大きさからの概算で、誤差があります</li>
+          <li>停車中に設置・操作し、走行中は操作しないでください</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <p class="eyebrow rv">Support</p>
+      <h2 class="rv d1">お困りのときは</h2>
+      <div class="rv d2">
+        <p class="links">
+          <a href="support/">サポート・お問い合わせ</a>
+          <a href="privacy/">プライバシーポリシー</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 SolutionLabo HECHIZAN</span>
+    <a href="../index.html">← Back to HECHIZAN</a>
+  </div>
+</footer>
+
+<script src="../art.js"></script>
+<script src="../main.js"></script>
+</body>
+</html>
